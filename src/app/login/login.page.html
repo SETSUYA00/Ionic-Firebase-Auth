@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>FirebaseAuthApp</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="auth-container">
+    <ion-card class="github-card">
+      <ion-card-header class="text-center">
+        <h1 class="logo">🔥</h1>
+        <ion-card-title>Sign in to FirebaseAuthApp</ion-card-title>
+        <p class="subtitle">Continue to your account</p>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item lines="full">
+          <ion-label position="floating">Email address</ion-label>
+          <ion-input type="email" [(ngModel)]="email" autocomplete="email"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full" class="password-item">
+          <ion-label position="floating">Password</ion-label>
+          <ion-input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" autocomplete="current-password"></ion-input>
+          <ion-button fill="clear" slot="end" (click)="showPassword = !showPassword" class="toggle-btn">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- LIGHTER SIGN IN BUTTON -->
+        <ion-button expand="block" color="primary" (click)="login()" class="main-btn ion-margin-top">
+          Sign in
+        </ion-button>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <ion-button expand="block" color="light" (click)="googleSignIn()" class="google-btn">
+          <ion-icon name="logo-google" slot="start"></ion-icon>
+          Continue with Google
+        </ion-button>
+
+        <div class="footer-links">
+          <ion-button fill="clear" routerLink="/register" class="switch-link">
+            New to FirebaseAuthApp? <strong>Create an account</strong>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

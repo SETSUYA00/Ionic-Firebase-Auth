@@ -1,0 +1,103 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  background: #0d1117;
+  padding: 40px 20px;
+}
+
+.github-card {
+  width: 100%;
+  max-width: 380px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: #c9d1d9;
+  overflow: hidden;
+}
+
+.logo {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+ion-card-header {
+  text-align: center;
+  padding: 32px 24px 20px;
+}
+
+ion-card-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #f0f6fc;
+}
+
+.subtitle {
+  color: #8b949e;
+  font-size: 14px;
+}
+
+.password-item {
+  position: relative;
+}
+
+.toggle-btn {
+  --padding-end: 8px;
+  ion-icon {
+    font-size: 22px;
+    color: #8b949e;
+  }
+}
+
+/* LIGHTER GREEN SIGN IN BUTTON */
+.main-btn {
+  --background: #2ea043;        /* Lighter green */
+  --background-hover: #3fb950;  /* Even lighter on hover */
+  --background-activated: #238636;
+  --border-radius: 6px;
+  height: 44px;
+  font-weight: 600;
+  --color: #ffffff;
+}
+
+.google-btn {
+  --background: #21262d;
+  --color: #c9d1d9;
+  --border: 1px solid #30363d;
+  --border-radius: 6px;
+  height: 44px;
+  font-weight: 500;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+  color: #8b949e;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #30363d;
+}
+
+.divider span {
+  padding: 0 16px;
+  background: #161b22;
+}
+
+.footer-links {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.switch-link {
+  color: #58a6ff;
+  font-size: 14px;
+}

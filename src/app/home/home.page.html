@@ -1,20 +1,120 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="dark" class="github-toolbar">
+    <ion-title>FirebaseAuthApp</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear" class="toolbar-btn">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding github-content">
+  <div class="home-container">
+    
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Loading profile...</p>
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Profile Card -->
+    <ion-card class="github-card profile-card" *ngIf="!isLoading">
+      <ion-card-content class="profile-content">
+        
+        <!-- Avatar -->
+        <div class="avatar-section">
+          <div class="avatar-circle" *ngIf="!photoURL">
+            {{ userInitials || '?' }}
+          </div>
+          <img [src]="photoURL" class="avatar-img" *ngIf="photoURL" alt="Profile" (error)="photoURL=''">
+          
+          <div class="profile-status" *ngIf="user">
+            <ion-icon name="checkmark-circle"></ion-icon>
+          </div>
+        </div>
+
+        <!-- User Info -->
+        <div class="user-info">
+          <h2 class="user-name">{{ displayName || 'User' }}</h2>
+          <p class="user-handle">{{ displayEmail || 'No email' }}</p>
+          
+          <!-- Provider Badge -->
+          <ion-badge [color]="getProviderColor()" class="provider-badge" *ngIf="provider">
+            <ion-icon [name]="getProviderIcon()"></ion-icon>
+            {{ getProviderLabel() }}
+          </ion-badge>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Details Card -->
+    <ion-card class="github-card details-card" *ngIf="!isLoading && user">
+      <ion-card-header>
+        <ion-card-title class="section-title">
+          <ion-icon name="id-card-outline"></ion-icon>
+          Account Details
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="detail-row">
+          <span class="detail-label">User ID</span>
+          <span class="detail-value">{{ user?.uid || user?.user?.uid || 'N/A' }}</span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Email Verified</span>
+          <span class="detail-value">
+            <ion-icon [name]="(user?.emailVerified || user?.user?.emailVerified || user?.providerData?.[0]?.emailVerified) ? 'checkmark-circle' : 'close-circle'"
+                      [color]="(user?.emailVerified || user?.user?.emailVerified || user?.providerData?.[0]?.emailVerified) ? 'success' : 'danger'">
+            </ion-icon>
+            {{ (user?.emailVerified || user?.user?.emailVerified || user?.providerData?.[0]?.emailVerified) ? 'Yes' : 'No' }}
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Created</span>
+          <span class="detail-value">
+            {{ user?.metadata?.creationTime ? (user.metadata.creationTime | date:'mediumDate') : (user?.user?.metadata?.creationTime | date:'mediumDate') || 'N/A' }}
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Last Sign In</span>
+          <span class="detail-value">
+            {{ user?.metadata?.lastSignInTime ? (user.metadata.lastSignInTime | date:'short') : (user?.user?.metadata?.lastSignInTime | date:'short') || 'N/A' }}
+          </span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Security Card -->
+    <ion-card class="github-card security-card" *ngIf="!isLoading && user">
+      <ion-card-header>
+        <ion-card-title class="section-title">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          Security Status
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="security-status">
+          <ion-icon name="checkmark-circle" color="success" class="status-icon"></ion-icon>
+          <div class="status-text">
+            <span class="status-title">Authenticated</span>
+            <span class="status-desc">Your account is secure and active</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Sign Out Button -->
+    <ion-button expand="block" (click)="logout()" class="signout-btn" *ngIf="!isLoading">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Sign out
+    </ion-button>
+
   </div>
 </ion-content>
